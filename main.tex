@@ -1,0 +1,1167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A polynomial counterexample to Coron's conjecture on continuous reachability},
+  pdfauthor={},
+  pdfsubject={Nonlinear control theory},
+  pdfkeywords={small-time local controllability, continuous selection, periodic feedback},
+  pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+  {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\et}{e_y}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\LL}{L^1_T}
+\newcommand{\Ball}{\mathbb B}
+\makeatletter
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep
+  \normalfont\bfseries #1\ #2.]\itshape}
+\makeatother
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.8pt}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\makeatletter
+\def\ps@record{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\normalfont
+    MathDiscovery 001\quad AI-generated research report\quad Independent review pending\hfil\thepage}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\begin{document}
+\pagestyle{record}
+\begin{center}
+{\LARGE\bfseries A polynomial counterexample to Coron's\\[3pt]
+conjecture on continuous reachability\par}
+\end{center}
+\begin{abstract}
+We give a negative answer to Open Problem 11.25 in Coron's \emph{Control
+and Nonlinearity}. A polynomial control-affine system in dimension twelve
+with five inputs admits arbitrarily small controls joining any two
+sufficiently small states in any prescribed positive time. For each fixed
+time and control bound the controls can even be chosen smoothly in the
+endpoints, using a nontrivial return trajectory at the origin. Yet no
+choice of null controls continuous in the strong \(L^1\) topology can
+assign the zero control to the origin. The obstruction already occurs on
+a single ray of initial states. We exhibit a sequence of positive values
+tending to zero that the maximum of one coordinate of a null trajectory
+cannot attain. A separate estimate uniform in the length of the time
+interval rules out local asymptotic stabilization by continuous periodic
+state feedback, allowing nonunique classical solutions and requiring
+stability and attraction for all of them.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider \(\dot X=f(X,u)\), with \(X\in\R^n\), \(u\in\R^m\) and
+\(f(0,0)=0\). Suppose that every sufficiently small initial state can
+be driven to zero in a prescribed time by a small control. Can these
+controls be chosen continuously in the initial state, with the zero
+control assigned to the equilibrium? We show that this can fail even
+for a polynomial system admitting smooth local steering maps near
+arbitrarily small nonzero return controls.
+
+\subsection{Two notions of local controllability}
+Use Euclidean norms, write \(\Ball_r\) for the open ball of radius \(r\)
+about the origin, and equip
+\(\LL=L^1((0,T);\R^m)\) with its norm topology. We use the following
+conventions from \cite{book}.
+
+\paragraph{Small-time local controllability (STLC).}
+For every \(\ep>0\) there is a \(\delta>0\) such that every ordered
+pair \(X_i,X_f\in\Ball_\delta\) can be joined in time exactly \(\ep\)
+by a measurable control with \(\abs{u(t)}\le\ep\) for all
+\(0\le t\le\ep\) \cite[Definition 3.2, p.~125]{book}.
+
+\paragraph{Local continuous reachability of the origin in small time.}
+For each \(T>0\) there must be an \(r>0\) and a continuous map
+\(\mathcal U\colon\overline{\Ball}_r\to\LL\) such that
+\begin{equation}\label{eq:choice}
+ X(0)=a,\quad u=\mathcal U(a)\quad\Longrightarrow\quad X(T)=0,
+ \qquad
+ \sup_{0<t<T}\abs{\mathcal U(a)(t)}\longrightarrow0
+ \quad(a\to0)
+\end{equation}
+for \(a\in\overline{\Ball}_r\) \cite[Definition 11.20, p.~299]{book}.
+The supremum refers to representatives. Even with an essential
+supremum, \(\norm{u}_1\le T\norm{u}_\infty\) and continuity imply
+\begin{equation}\label{eq:zero}
+                  \mathcal U(0)=0\quad\text{in }\LL .
+\end{equation}
+Throughout, prescribing a terminal state requires the solution to exist
+up to the specified time. For our system the open-loop solution for
+each \(L^1\) control is unique on its interval of existence.
+
+Coron asks whether analyticity of \(f\) near \((0,0)\) and STLC imply
+the second property \cite[Open Problem 11.25, p.~301]{book}. The reverse
+implication is \cite[Theorem 11.26]{book}. The following theorem answers
+the question.
+
+\begin{theorem}\label{thm:main}
+The polynomial control-affine system \eqref{eq:system}--\eqref{eq:E}
+below, on \(\R^{12}\) with controls in \(\R^5\), satisfies the following
+two assertions.
+\begin{enumerate}
+\item[(i)] For every \(T,\rho_x,\rho_u>0\) there exists \(\delta>0\)
+such that each pair \(X_i,X_f\in\Ball_\delta\) can be joined in time
+\(T\), with \(\norm{X}_\infty<\rho_x\) and
+\(\norm{u}_\infty<\rho_u\). The controls can be chosen as a smooth
+map of the pair into \(C([0,T];\R^5)\) with its uniform norm. This
+map takes a nonzero value at \((0,0)\).
+\item[(ii)] Let \(\et\) be the unit vector in the last coordinate.
+For every \(T>0\) and \(r>0\) there is no continuous map
+\([0,r]\ni\eta\mapsto u_\eta\in\LL\) with \(u_0=0\) that steers
+\(\eta\et\) to zero at time \(T\) for every \(\eta\in[0,r]\).
+\end{enumerate}
+\end{theorem}
+
+Taking \(T=\rho_u=\ep\) in (i) gives STLC. Part (ii) precludes
+\eqref{eq:choice} even when the small-amplitude condition is weakened
+to \eqref{eq:zero}.
+
+\subsection{The earlier conjecture and the role of feedback}
+Definition 1.1 of \cite[p.~805]{coron95} first asks, for each \(T>0\),
+for a map from the state space to \(\LL\) steering all sufficiently
+small states to zero at time \(T\), with essential supremum of the
+control tending to zero as the state tends to zero. Its continuous
+version additionally requires continuity of this map on the state
+space. The conjecture following that definition asks whether the
+first property implies its continuous version for analytic systems.
+
+For clarity, (i) gives the first property even with its requirement
+on a \emph{single} map for each fixed \(T\). Apply (i) with final
+state zero, \(\rho_x=1\) and \(\rho_u=2^{-j}\) for \(j\ge1\).
+Choose strictly decreasing radii \(r_j\to0\) within the corresponding
+domains. On \(r_{j+1}\le\abs a<r_j\) use the \(j\)-th choice, and
+assign zero at the origin and outside \(\Ball_{r_1}\).
+The amplitude tends to zero. By (ii) no continuous choice with this
+property exists even locally. Thus the example also answers that
+conjecture in the negative.
+
+Continuous reachability is an extra hypothesis in Coron's stabilization
+results \cite{coron95,book}. For example, under the rank and dimension
+hypotheses in \cite[Theorem 11.28]{book}, it yields periodic feedback
+driving nearby states to zero in a prescribed time. Our example lacks
+that hypothesis. Failure of a continuous choice alone does not establish
+failure of asymptotic stabilization. We prove the latter separately in
+\secref{sec:feedback} for continuous periodic feedback of the current
+state.
+
+\paragraph{Plan of the proof.}
+The system in \secref{sec:system} has eleven coordinates governed by
+linear equations and one scalar equation that records the effect of
+the other coordinates. The reference curves in \secref{sec:scales}
+serve two purposes. They specify the return controls used in
+\secref{sec:steer} and constrain the motions of all trajectories
+under a suitable integral bound. We quantify that constraint in
+\secref{sec:comparison} and complete the proof of
+\thmref{thm:main} in \secref{sec:fixed}. The independent estimates
+for arbitrarily long intervals in \secref{sec:long} lead to the
+feedback result of \secref{sec:feedback}.
+
+\newpage
+\section{The system and the obstruction}\label{sec:system}
+Write
+\[
+ X=(W,D,\ell,y),\qquad W=(w,C,G,R)\in\R^5,\quad
+ R\in\R^2,\quad D\in\R^5,\quad \ell,y\in\R .
+\]
+Here \(w,C,G\) are scalar, and \(D=(D_w,D_C,D_G,D_R)\) has the
+same grouping as \(W\). Put
+\[
+ c=C^2,\qquad e=(1,0)^\top,\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ U(\theta)=\exp(\theta J),\qquad \lambda=1/100 .
+\]
+For \(u\in\R^5\) the equations are
+\begin{equation}\label{eq:system}
+ \dot W=D,\qquad \dot D=u,\qquad \dot\ell=w,\qquad
+ \dot y=y^2+F(W,D),
+\end{equation}
+where
+\begin{equation}\label{eq:P}
+ \begin{aligned}
+ F(W,D)&=\abs E^2+w^{1000}P,\\
+ P&=(c-w^3)^2+\abs{R-w^3e}^2-\tfrac14w^6
+ \end{aligned}
+\end{equation}
+and \(E=(E_1,E_2,E_3)\in\R^4\), with \(E_3\in\R^2\), is given by
+\begin{equation}\label{eq:E}
+ \begin{aligned}
+ E_1&=wD_C,\\
+ E_2&=w(w+c)D_G+c(G-w)D_w,\\
+ E_3&=(c^2+G^2)\big[w(w+c)D_R+c(R-ce)D_w\big]
+                      -\lambda wcG\,JR\,D_w .
+ \end{aligned}
+\end{equation}
+The origin is a zero-input equilibrium. All components of the vector
+field are polynomial. For \(u\in\LL\), direct integration determines
+\(D,W,\ell\), with \(D\) absolutely continuous and \(W\) continuously
+differentiable. The last equation has continuous forcing and is locally
+Lipschitz in \(y\). We take absolutely continuous open-loop solutions,
+which extend across any finite time at which they remain bounded.
+
+\paragraph{Rank at the origin.}
+The linearization consists of four double integrators, one triple
+integrator ending in \(\ell\), and \(\dot y=0\). Its controllable
+subspace is the hyperplane \(y=0\). The Lie algebra rank condition
+holds for the nonlinear system. Indeed, let \(f_0\) be the
+drift and \(g_j=\partial_{D_j}\) the five input fields, using
+\([g,f]=Df\,g-Dg\,f\). Modulo \(\partial_y\), the fields \(g_j\)
+and \([g_j,f_0]\) give the \(D,W\) directions, and
+\([[g_w,f_0],f_0]\) gives \(\partial_\ell\). Only the term
+\(w^2D_C^2\) in \(F\) depends on \(D_C\), so
+\[
+ [g_C,[g_C,f_0]]=2w^2\partial_y,\qquad
+ [h,[h,2w^2\partial_y]]=4\partial_y,\qquad h=[g_w,f_0].
+\]
+In the last identity \(h=\partial_w+F_{D_w}\partial_y\) commutes
+with \(\partial_y\). We prove controllability by constructing controls.
+
+\paragraph{How the maximum enters the proof.}
+The following sign bounds are immediate from \(c\ge0\).
+\begin{equation}\label{eq:sign}
+ P\ge\tfrac34w^6\quad(w\le0),\qquad
+ w^{1000}P\ge-\tfrac14w^{1006}\quad(w\ge0).
+\end{equation}
+To decrease \(y\), a trajectory must visit \(w>0\) with \(c\) close
+to \(w^3\) and \(R\) close to \(w^3e\). The nonnegative term
+\(\abs E^2\) restricts how it can reach such a point. When \(E=0\)
+and \(w>0\), \(C\) is constant. For \(c>0\) the remaining equations
+select a reference curve, regular at \(w=0\), along which \(R/c\)
+rotates slowly as \(w/c\) increases. This produces two sequences of
+scales. At one sequence we can decrease \(y\) during a small return
+of the other coordinates. At the other sequence a whole range of
+positive \(w\)'s forces the wrong direction for \(R\) if the integral
+of \(\abs E\) is small enough.
+
+At a fixed terminal time, the maximum of \(w\) depends continuously
+on the control in \(\LL\) for a fixed horizontal initial state.
+We show that, for trajectories starting on the positive \(y\)-axis,
+remaining small and reaching zero, this maximum must avoid all
+sufficiently small members of the second sequence. This holds even
+when \(w\) reverses direction arbitrarily often. A continuous choice
+starting at the zero control would have to cross these values. This proves (ii) without
+a feedback argument. For stabilization, the time allowed to approach
+zero may be arbitrarily long. The coordinate \(\ell\) then bounds
+the length of the particular positive interval on which the comparison
+is needed.
+
+\section{Reference curves and two sequences of scales}\label{sec:scales}
+
+For \(w,c>0\) introduce the ratios \(s=w/c,\ g=G/c,\ r=R/c\).
+A prime denotes differentiation in \(s\), and a dot differentiation
+in physical time. Set
+\[
+ a(s)=\frac{s}{1+s},\quad \psi(q)=\frac{q}{1+q^2},\quad
+ g_0(s)=\frac{\log(1+s)}{a(s)}-1,\quad
+ \phi(s)=\lambda\int_1^s\frac{\psi(g_0(v))}{1+v}\dd v .
+\]
+Keep \(c>0\) fixed and put \(G=cg(s),\ R=cr(s)\). Substitution in
+\eqref{eq:E} gives
+\begin{align*}
+ E_2&=c^2\big[s(1+s)g'+g-s\big]\dot w,\\
+ E_3&=c^4(1+g^2)\big[s(1+s)r'+r-e-\lambda s\psi(g)Jr\big]\dot w .
+\end{align*}
+The first bracket vanishes for \(g=g_0\), since
+\((ag_0)'=s/(1+s)^2\). For the second bracket we solve
+\begin{equation}\label{eq:r0}
+ r_0'=\frac{e-r_0}{s(1+s)}+\phi' Jr_0 .
+\end{equation}
+As \(a'/a=1/(s(1+s))\), we may take
+\begin{equation}\label{eq:reference}
+ Z_0(s)=U(\phi(s))\int_0^s a'(v)U(-\phi(v))e\dd v,\qquad
+ r_0(s)=Z_0(s)/a(s).
+\end{equation}
+Indeed \(Z_0'=a'e+\phi'JZ_0\). The singularities at zero are
+removable. First \(g_0(s)=s/2+O(s^2)\) is analytic there, so
+\(\phi\) is analytic near zero. Then \(Z_0(s)=se+O(s^2)\),
+and division by the simple zero of \(a\) gives \(r_0(0)=e\).
+Thus the prescription
+\[
+           G=cg_0(w/c),\qquad R=cr_0(w/c)
+\]
+gives \(E=0\) for any nonnegative \(C^1\) motion of \(w\) at fixed
+\(C\ne0\), including pauses and reversals. The term \(w^{1000}P\)
+in \(F\) remains.
+
+We will use \(\abs{Z_0}\le a\), which follows from
+\eqref{eq:reference} by orthogonality, and the bounds
+\begin{equation}\label{eq:derivative}
+ (1+s)\abs{H'(s)}+(1+s)^2\abs{H''(s)}\le K,\qquad
+ H\in\{g_0,r_0\},\quad s\ge0 .
+\end{equation}
+On \([0,1]\) these follow from regularity. For \(s\ge1\) use
+\(g_0'=(s-\log(1+s))/s^2\) and differentiate once. Since
+\(\abs\psi\le1/2\) and \(\abs{\psi'}\le1\), one has
+\(\phi'=O(s^{-1})\), \(\phi''=O(s^{-2})\). Now \(\abs{r_0}\le1\)
+and \eqref{eq:r0} give \(r_0'=O(s^{-1})\), and differentiating
+\eqref{eq:r0} gives \(r_0''=O(s^{-2})\).
+
+\begin{lemma}\label{lem:scales}
+There are two sequences of positive numbers tending to zero, with
+generic terms \(A\) and \(B\), all at most \(2^{-16}\), such that
+\begin{align}
+ \abs{r_0(A^{-2})-e}&<0.02,\label{eq:A}\\
+ \abs{r_0(s)+e}&<0.06
+       \qquad\big(\tfrac12 B^{-2}\le s\le3B^{-8}\big).
+       \label{eq:B}
+\end{align}
+\end{lemma}
+\begin{proof}
+The definition of \(\phi\) yields
+\(\abs{\phi(v)}\le(\lambda/2)\abs{\log((1+v)/2)}\).
+Since \(\abs{U(\theta)e-e}\le\abs\theta\), for \(s\ge1\)
+\begin{align*}
+ \abs{r_0(s)-U(\phi(s))e}
+ &\le\frac{\lambda}{2a(s)}
+       \int_0^\infty\frac{\log(1+v)+\log2}{(1+v)^2}\dd v\\
+ &\le\lambda(1+\log2)<0.02 .
+\end{align*}
+For \(s\ge\exp(2)\),
+\(1\le(\log s)/2\le g_0(s)\le2\log s\). The lower estimate uses
+\(g_0(s)\ge\log s-1\), and the upper one follows from
+\(\log(1+s)\le\log s+1/s\). Using
+\(1/(2g_0)\le\psi(g_0)\le1/g_0\) gives
+\begin{equation}\label{eq:phase}
+ \frac{\lambda}{8s\log s}\le\phi'(s)\le\frac{2\lambda}{s\log s}.
+\end{equation}
+The integral of the lower bound diverges. Take successive large
+integers \(j\) and choose
+\(\phi(A^{-2})=2j\pi\) and \(\phi(B^{-2})=(2j+1)\pi\).
+Discard finitely many terms to ensure the stated size bound.
+This proves \eqref{eq:A}.
+
+The interval in \eqref{eq:B} contains \(B^{-2}\), and
+\(3B^{-8}\le(B^{-2}/2)^5\) because \(96B^2\le1\).
+Thus the ratio of the logarithms of the two endpoints is at most
+five. Integrating the upper bound in \eqref{eq:phase} across the
+interval gives an oscillation at most \(2\lambda\log5<0.04\).
+Since \(U(\phi(B^{-2}))e=-e\), the preceding estimate of the
+rotation error proves \eqref{eq:B}.
+\end{proof}
+
+\section{Small controls joining two prescribed endpoints}\label{sec:steer}
+
+Fix \(T>0\). We first construct a one-parameter family for which
+\((W,D,\ell)\) starts and ends at zero. Call these eleven coordinates
+the horizontal coordinates. We start with \(y(0)=0\) and use the
+parameter to change the sign of \(y(T)\).
+
+\subsection{Two successive horizontal returns}
+Choose a smooth increasing \(\chi\colon[0,1]\to[0,1]\) with values
+zero and one at the endpoints and all positive-order derivatives
+zero there. One choice is the normalized integral of
+\(\exp(-1/(t(1-t)))\) on \((0,1)\). In the description of each rise
+or fall the argument of \(\chi\) is local time rescaled to \([0,1]\).
+Choose \(A\) from \lemref{lem:scales}. Use \(h=T/10\) as a unit
+of duration, but take all time derivatives in physical time.
+
+Let \(w_+\) rise from zero to \(A\) according to \(A\chi^2\)
+in \(0.01h\), remain at \(A\) for \(h\), and traverse the rise
+in reverse in \(0.01h\). Define \(w_-(t)=-w_+(t/2)/2\) in local
+physical time. Its integral cancels that of \(w_+\).
+The first return consists of the following four pieces, in order.
+\begin{center}
+\begin{tabular}{@{}rcl@{}}
+\toprule
+Duration & \(w\) & Other coordinates of \(W\)\\
+\midrule
+\(h\) & \(0\) & \(C=A^{3/2}\chi,\quad G=0,\quad R=C^2e\)\\
+\(1.02h\) & \(w_+\) &
+ \(C=A^{3/2},\quad G=cg_0(w/c),\quad R=cr_0(w/c)\)\\
+\(h\) & \(0\) & the first piece traversed in reverse\\
+\(2.04h\) & \(w_-\) & \(C=G=0,\quad R=0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second return keep \(C,G,R\) zero and run
+\(\nu w_+\) and \(\nu w_-\) consecutively, where \(0\le\nu\le1\).
+Keep \(W=0\) for the remaining \(1.88h\). The durations sum to
+\((5.06+3.06+1.88)h=T\). Each return has zero integral of \(w\),
+so \(\ell\) returns to zero.
+
+The values match at the joints since \(g_0(0)=0,\ r_0(0)=e\).
+The first and second derivatives of \(W\) vanish at the joints.
+Take \(D=\dot W\) and \(u=\ddot W\). During preparation and reset
+\(w=\dot w=0\), so \(E=0\). On the first positive excursion this
+follows from the reference curve. On the remaining pieces it follows
+from \(C=G=0,\ R=0\). Thus \(E=0\) for the whole family.
+
+\subsection{Amplitude estimates and the scalar endpoint}
+The constants denoted by \(K\) below may increase from line to line.
+They depend only on the system, the fixed template and the numerical
+duration ratios. On the first positive excursion
+\[
+ \abs{\dot w}^2\le KAw/T^2,\qquad \abs{\ddot w}\le KA/T^2 .
+\]
+This follows by differentiating \(A\chi^2\) with the time rescaling.
+For \(H=g_0,r_0\) we have, with \(c=A^3\) fixed,
+\begin{align*}
+ \left|\frac{d^2}{dt^2}\big(cH(w/c)\big)\right|
+ &\le K\left(\abs{\ddot w}
+          +\frac{\abs{\dot w}^2}{c(1+w/c)^2}\right)
+ \le KA/T^2
+\end{align*}
+by \eqref{eq:derivative} and \(s/(1+s)^2\le1\). This bound covers
+the region where \(w\) is comparable to \(c\). The other pieces are
+fixed rescalings with amplitudes at most \(A\). Integration gives,
+uniformly in \(\nu\),
+\begin{equation}\label{eq:small}
+ \norm{u}_\infty\le KA/T^2,\quad \norm D_\infty\le KA/T,\quad
+ \norm W_\infty\le KA,\quad \norm\ell_\infty\le KTA .
+\end{equation}
+
+Write \(M=A^{1006}\), denote the forcing by \(F_\nu\), and let
+\(\widehat w\) be the waveform of the second return for \(\nu=1\),
+extended by zero outside this return. On pieces with \(C=G=0,\ R=0\)
+one has \(P=7w^6/4\), so
+\begin{equation}\label{eq:Fnu}
+             F_\nu=F_0+\tfrac74\nu^{1006}\widehat w^{1006}.
+\end{equation}
+On the first positive excursion \(c=A^3,\ \abs R\le A^3\), whence
+\(-w^6/4\le P\le5A^6\). On its plateau
+\(P/A^6=\abs{r_0(A^{-2})-e}^2-1/4<-0.24\) by \eqref{eq:A}.
+Consequently \(\norm{F_\nu}_\infty\le5M\), and
+\begin{align*}
+ \frac{1}{hM}\int_0^T F_0\dd t
+   &\le 0.02\cdot5-0.24+2.04\cdot\tfrac74\,2^{-1006}<-0.13,\\
+ \frac{1}{hM}\int_0^T F_1\dd t
+   &\ge-1.02/4+7/4>1 .
+\end{align*}
+The second estimate retains only the lower bound on the first
+positive excursion and the positive plateau of the second return.
+
+Choose \(A\) small enough that \(T^2M\le10^{-5}\). If
+\(\abs{y_\nu}\) first reached \(10TM\), integration up to that
+time would give \(\abs{y_\nu}\le5TM+100T^3M^2<10TM\).
+Boundedness gives existence through \(T\), and
+\(\int_0^T y_\nu^2\dd t\le100T^3M^2\le0.01hM\), including the
+final interval with \(W=0\). Thus \(Y(\nu)=y_\nu(T)\) satisfies
+\[
+                   Y(0)<-0.12hM,\qquad Y(1)>hM .
+\]
+Differentiation of the scalar equation using \eqref{eq:Fnu} gives
+\begin{equation}\label{eq:positive}
+ Y'(\nu)=\tfrac74\,1006\,\nu^{1005}
+      \int_0^T\exp\left(2\int_t^T y_\nu(v)\dd v\right)
+                \widehat w(t)^{1006}\dd t>0\qquad(0<\nu<1).
+\end{equation}
+The weight is positive and \(\widehat w\) is nonzero on an interval.
+There is a simple zero \(\nu_*\in(0,1)\).
+
+\subsection{Correction of all endpoint coordinates}
+\begin{proof}[Proof of \thmref{thm:main}(i)]
+Given \(\rho_x,\rho_u\), fix \(A>0\) from the sequence small enough
+that the bounds just proved give both requested bounds with a
+factor of two to spare for every \(\nu\). Only now vary \(X_i,X_f\).
+
+Write \(z=t/T\) and let \(Q\) be the vector cubic with
+\(Q(0)=W_i,\ Q(1)=W_f,\ Q'(0)=TD_i,\ Q'(1)=TD_f\), where
+the primes here denote differentiation in \(z\). Let \(e_w\) be
+the first coordinate vector of \(\R^5\). Add to \(W\) the function
+\begin{equation}\label{eq:correction}
+ Q(z)+30z^2(1-z)^2 e_w
+       \left(\frac{\ell_f-\ell_i}{T}-\int_0^1 Q_w(v)\dd v\right).
+\end{equation}
+Take the first and second time derivatives for \(D,u\) and integrate
+\(w\) starting from \(\ell_i\). The weight \(30z^2(1-z)^2\) has
+integral one and vanishing value and slope at both ends. Since the
+uncorrected \(w\) has zero integral, all eleven horizontal terminal
+conditions hold for every \(\nu\). The sum of the uniform norms of
+the corrections to \(W,D,u\) is bounded by
+\[
+ K(1+T+T^{-1})(1+T^{-1}+T^{-2})\max(\abs{X_i},\abs{X_f}).
+\]
+Indeed the fixed cubic basis bounds the coefficients of \(Q\) by
+\(K(1+T)\max(\abs{X_i},\abs{X_f})\), and time differentiation
+introduces the powers of \(T^{-1}\).
+
+Start the last equation at \(y_i\). Its terminal value minus \(y_f\)
+is smooth in the two endpoints and in \(\nu\) near \((0,0,\nu_*)\).
+This follows from smooth dependence for the scalar equation on the
+fixed compact time interval, since the base solution is bounded and
+the forcing depends smoothly on the finite list of parameters.
+At zero endpoint data the correction vanishes identically in \(\nu\),
+so the partial derivative in \(\nu\) is \eqref{eq:positive} at \(\nu_*\).
+The implicit function theorem supplies a smooth choice
+\(\nu(X_i,X_f)\in(0,1)\). A product of two sufficiently small balls
+of the same radius lies in its domain. By continuous dependence we
+can shrink the radius so that both strict bounds hold throughout
+the interval. The control is a linear combination of fixed continuous
+waveforms with smooth coefficients. Its value at zero endpoint data
+is nonzero since the first excursion still reaches \(w=A\).
+\end{proof}
+
+\section{Comparison on the last positive excursion}\label{sec:comparison}
+
+We next study trajectories with small integrated residual \(\abs E\)
+on a suitable subinterval. The comparison must allow \(C\) to vary.
+It must also allow arbitrarily many reversals of \(w/c\).
+
+\subsection{Two differential identities}
+On a closed time interval with \(w,c>0\), retain \(s=w/c,\ g=G/c\),
+\(r=R/c\), and write \(a=a(s)\). Introduce
+\begin{equation}\label{eq:IZ}
+ I=a(g+1)-\log(1+s),\qquad Z=ar,\qquad
+ \omega(s,b)=\frac{\lambda}{1+s}
+               \psi\left(g_0(s)+\frac{b}{a(s)}\right).
+\end{equation}
+In particular \(g=g_0(s)+I/a(s)\). Direct differentiation gives
+\begin{align}
+ \dot I&=\frac{E_2}{c(w+c)^2}
+            +\big[a^2-a(2-a)g\big]\frac{\dot c}{c},
+               \label{eq:dI}\\
+ \dot Z&=\big[a'(s)e+\omega(s,I)JZ\big]\dot s+Q_Z,
+               \label{eq:dZ}\\
+ Q_Z&=\frac{E_3}{c(w+c)^2(c^2+G^2)}
+       +\big[a(1-a)e-(2-a)Z+s\omega(s,I)JZ\big]\frac{\dot c}{c}.
+               \label{eq:Q}
+\end{align}
+Here is a verification of the terms involving \(\dot c\).
+Regard \(c\) temporarily as an independent coordinate.
+For \(c\) fixed,
+\[
+ dI=\frac{G-w}{(w+c)^2}\,dw+\frac{w}{c(w+c)}\,dG,\qquad
+ dZ=\frac{R}{(w+c)^2}\,dw+\frac{w}{c(w+c)}\,dR .
+\]
+The first identity gives the \(E_2\) term. Subtract
+\((a'e+\omega JZ)dw/c\) from the second one. Since
+\[
+ \frac{a'}c=\frac{c}{(w+c)^2},\qquad
+ \frac{\omega(s,I)JZ}{c}=\frac{\lambda wG\,JR}{(w+c)^2(c^2+G^2)},
+\]
+the result evaluated on the velocity is the \(E_3\) term.
+At fixed \(w,G,R\), we have
+\(c\partial_c(s,g,r)=-(s,g,r)\), and \(sa'=a(1-a)\). Hence
+\[
+ c\partial_c I=-a(1-a)(g+1)-ag+a=a^2-a(2-a)g,\qquad
+ c\partial_c Z=-(2-a)Z.
+\]
+Finally \(dw/c=ds+s\,dc/c\), which adds
+\(sa'e+s\omega JZ\) to the coefficient of \(dc/c\) in the equation
+for \(Z\). This proves \eqref{eq:dI}--\eqref{eq:Q}.
+
+\subsection{A family of reference solutions}
+For a fixed real number \(b\) let \(Z_b\) solve
+\begin{equation}\label{eq:Zb}
+ Z_b'=a'e+\omega(s,b)JZ_b,\qquad Z_b(0)=0 .
+\end{equation}
+For each fixed \(b\), set \(\omega(0,b)=0\) by the right limit.
+For \(b=0\) this uses \(g_0(0)=0\), and for \(b\ne0\) it uses
+\(\psi(x)\to0\) as \(\abs x\to\infty\). No joint continuity at
+\((0,0)\) is needed. At \(b=0\) the solution is exactly
+\eqref{eq:reference}.
+
+\begin{lemma}\label{lem:track}
+For \(s\ge0\) and \(b\in\R\),
+\begin{equation}\label{eq:refbounds}
+ \abs{Z_b(s)}\le a(s),\qquad
+ \abs{Z_b(s)-Z_0(s)}\le\lambda\abs b\log(1+s).
+\end{equation}
+Let \(H=[t_*,t_1]\) be a closed interval with \(w,c>0\) and put
+\(s_*=s(t_*),\ s_1=s(t_1)\). Then
+\begin{equation}\label{eq:track}
+ \begin{aligned}
+ \abs{Z(t_1)-Z_b(s_1)}
+ &\le \abs{Z(t_*)}+a(s_*)+\int_H\abs{Q_Z}\dd t\\
+ &\quad+\lambda\sup_H\abs{I-b}\int_H\frac{\abs{\dot s}}{1+s}\dd t .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any real integrable \(\alpha\), the evolution of
+\(\dot v=\alpha(t)Jv\) from \(t_0\) to \(t\) is the rotation
+\(U(\int_{t_0}^t\alpha)\). Variation of constants in \eqref{eq:Zb}
+gives the first bound in \eqref{eq:refbounds}, since
+\(\int_0^s a'(v)\dd v=a(s)\). In the equation for \(Z_b-Z_0\)
+keep \(\omega(s,b)J\) as the homogeneous coefficient. The remaining
+term has norm at most
+\[
+ \frac{\lambda\abs b}{(1+s)a(s)}\abs{Z_0(s)}
+                   \le\frac{\lambda\abs b}{1+s}
+\]
+for \(s>0\), since \(\psi\) is 1-Lipschitz. Integration gives the
+second bound.
+
+Along the trajectory put \(L(t)=Z(t)-Z_b(s(t))\). Subtracting
+\eqref{eq:Zb} along \(s(t)\) from \eqref{eq:dZ} gives
+\[
+ \dot L=\omega(s,I)J\dot s\,L+Q_Z+
+               [\omega(s,I)-\omega(s,b)]JZ_b(s)\dot s .
+\]
+The last term has norm at most
+\(\lambda\abs{I-b}\abs{\dot s}/(1+s)\). Here the factor \(1/a\)
+is canceled by the bound on the \emph{reference} solution \(Z_b\).
+There is no such bound assumed on \(Z\). Applying variation of
+constants on the whole interval gives \eqref{eq:track}.
+We have neither divided by \(\dot s\) nor decomposed the interval
+into monotone pieces.
+\end{proof}
+
+\subsection{The last crossing and quantitative estimates}
+In the rest of the paper \(B\) is any term of the second sequence
+in \lemref{lem:scales}. Suppose that on a time interval \([0,S]\)
+\begin{equation}\label{eq:horizontal}
+ w(0)=0,\qquad w\le B,\qquad \abs W\le1,\qquad \abs D\le1 .
+\end{equation}
+For \emph{each} \(t_1\) with \(B^4\le w(t_1)\le B\), define
+\begin{equation}\label{eq:H}
+ t_*=\max\{t\in[0,t_1]:w(t)=B^{40}\},\qquad H=[t_*,t_1].
+\end{equation}
+The level set is nonempty and compact since \(0<B^{40}<B^4\).
+Its last point precedes \(t_1\). If \(w\le B^{40}\) again after
+\(t_*\) and before \(t_1\), it must take the value \(B^{40}\)
+there or later, a contradiction. Thus \(w\ge B^{40}\) on \(H\),
+even if the level set contains intervals or has accumulation points.
+In particular the construction does not require \(t_1\) to be a
+maximizer.
+
+We will prove \(P(t_1)\ge w(t_1)^6/10\) under bounds on
+\(\int_H\abs E\) and \(\abs H=t_1-t_*\). To see why a residual bound is needed, consider on \([0,1]\)
+\[
+ w=Bt,\qquad C=B^{3/2},\qquad G=0,\qquad R=B^3e,\qquad
+ D=\dot W,\qquad u=0 .
+\]
+Start \(\ell,y\) at zero. Here \(E_1=E_3=0,\ E_2=-B^5t\) and
+\(\abs F\le B^{10}+5B^{1006}\). The solution exists through
+time one, since at a first hitting of \(\abs y=1/2\) we would have
+\(\abs y\le1/4+B^{10}+5B^{1006}<1/2\).
+The bounds \eqref{eq:horizontal} hold, yet \(P(1)=-B^6/4\).
+For \(t_1=1\) we have \(t_*=B^{39}\) and
+\(\int_H\abs E\dd t=B^5(1-B^{78})/2>3B^{231}\).
+
+We first estimate what a violation with small residual would entail.
+
+\begin{lemma}\label{lem:last}
+Assume \eqref{eq:horizontal} and take \(t_1,H\) as in
+\eqref{eq:H}, with \(B^4\le w(t_1)\le B\). Suppose that
+\begin{equation}\label{eq:bad}
+       \int_H\abs E\dd t\le3B^{231},
+       \qquad P(t_1)<w(t_1)^6/10 .
+\end{equation}
+Then \(c\ge B^{12}/10\) throughout \(H\), and
+\begin{equation}\label{eq:badpoint}
+ \tfrac12 B^{-2}\le s_1\le 3B^{-8},\qquad R(t_1)\cdot e>0 .
+\end{equation}
+The variables in \eqref{eq:IZ} satisfy
+\begin{align}
+ \abs{I(t_*)}&\le120B^{16},\qquad
+       \abs{Z(t_*)}+a(s_*)\le110B^{16},\label{eq:entry}\\
+ \int_H\abs{\dot I}\dd t&\le5000B^{167},\qquad
+       \int_H\abs{Q_Z}\dd t\le400000B^{167},\label{eq:residual}\\
+ \int_H\frac{\abs{\dot s}}{1+s}\dd t
+       &\le10B^{-12}\abs H+60B^{179} .\label{eq:variation}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write \(w_1=w(t_1)\) and \(c_1=c(t_1)\). At \(t_1\) the sum of
+the two squares in \(P\) is less than \(0.35w_1^6\). Since
+\(\sqrt{0.35}<0.6\),
+\[
+  0.4w_1^3\le c_1\le1.6w_1^3,\qquad
+  R(t_1)\cdot e>0.4w_1^3 .
+\]
+These bounds give \eqref{eq:badpoint} by \(B^4\le w_1\le B\).
+To justify division by \(c\) at earlier times, first use
+\(E_1=w\dot C\), \(w\ge B^{40}\) and \(\abs C\le1\) to obtain
+\[
+       \int_H\abs{\dot C}\dd t\le3B^{191},\qquad
+       \int_H\abs{\dot c}\dd t\le6B^{191}.
+\]
+Thus \(c\ge0.4B^{12}-6B^{191}\ge B^{12}/10\) on \(H\).
+It follows that \(s,\abs g,\abs r\le10B^{-12}\) and
+\(s_*\le10B^{28}\). Using \(a(s)\le s\) and \(\log(1+s)\le s\)
+at the entrance gives
+\[
+ \abs{I(t_*)}\le10B^{28}(10B^{-12}+2),\qquad
+ \abs{Z(t_*)}+a(s_*)\le10B^{28}(10B^{-12}+1).
+\]
+This proves \eqref{eq:entry} with no prescribed entrance values
+of \(G,R\) beyond the state bound.
+
+In \eqref{eq:dI} and \eqref{eq:Q} the denominators under the
+residuals are at least \(c^3\) and \(c^5\), respectively. The
+norms of the coefficients of \(\dot c\) are bounded by
+\[
+ \frac{1+2\abs g}{c}\le210B^{-24},\qquad
+ \frac{1+3\abs r}{c}\le310B^{-24},
+\]
+using \(\abs Z\le\abs r\) and \(s\abs{\omega(s,I)}\le\lambda/2\).
+Consequently
+\begin{align*}
+ \int_H\abs{\dot I}\dd t
+ &\le3000B^{195}+1260B^{167}\le5000B^{167},\\
+ \int_H\abs{Q_Z}\dd t
+ &\le300000B^{171}+1860B^{167}\le400000B^{167}.
+\end{align*}
+Finally
+\(\abs{\dot s}/(1+s)\le\abs{\dot w}/(w+c)+\abs{\dot c}/c\).
+Since \(\abs{\dot w}\le1\), integration gives \eqref{eq:variation}.
+All constants are independent of the trajectory, its duration and
+the number of reversals.
+\end{proof}
+
+\section{The obstruction at a fixed terminal time}\label{sec:fixed}
+
+\begin{lemma}\label{lem:shortsign}
+Assume \eqref{eq:horizontal} and take any \(t_1\) with
+\(B^4\le w(t_1)\le B\). If its interval \eqref{eq:H} satisfies
+\begin{equation}\label{eq:shortconditions}
+      \abs H\le B^{-2},\qquad \int_H\abs E\dd t\le3B^{231},
+\end{equation}
+then \(P(t_1)\ge w(t_1)^6/10\).
+\end{lemma}
+\begin{proof}
+Otherwise \lemref{lem:last} applies. Its estimates give
+\[
+ \sup_H\abs I\le121B^{16},\qquad
+ \int_H\frac{\abs{\dot s}}{1+s}\dd t\le11B^{-14}.
+\]
+In \eqref{eq:track} take \(b=0\). Since \eqref{eq:badpoint}
+implies \(a(s_1)\ge1/2\), division by \(a(s_1)\) gives
+\[
+ \abs{r(t_1)-r_0(s_1)}
+ \le2\left(110B^{16}+400000B^{167}
+                      +\frac{121\cdot11}{100}B^2\right)<0.1 .
+\]
+The last inequality holds for \(B\le2^{-16}\).
+By \eqref{eq:B}, \(r(t_1)\cdot e<-0.84\), contradicting
+\eqref{eq:badpoint} since \(c_1=c(t_1)>0\).
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+Let \(0<T\le B^{-2}\) and consider a trajectory on \([0,T]\)
+with
+\[
+ w(0)=0,\qquad \abs W,\abs D\le1,\qquad
+ y(0)=\eta\ge0,\qquad y(T)=0.
+\]
+For \(m=\max_{[0,T]} w\) one has
+\begin{equation}\label{eq:fixed}
+ m\ne B,\qquad \eta>TB^{1006}/4\quad\Longrightarrow\quad m>B .
+\end{equation}
+\end{proposition}
+\begin{proof}
+It suffices to study \(m\le B\), so \eqref{eq:horizontal} holds.
+Integrating the last equation and using \eqref{eq:sign} gives
+\begin{equation}\label{eq:fixedenergy}
+   \eta+\int_0^T(y^2+\abs E^2)\dd t
+       =-\int_0^T w^{1000}P\dd t\le TB^{1006}/4 .
+\end{equation}
+In particular this proves the implication in \eqref{eq:fixed}.
+By Cauchy--Schwarz,
+\[
+ \int_0^T\abs E\dd t\le TB^{503}/2\le B^{501}/2 .
+\]
+Every interval \eqref{eq:H} associated with a time at which
+\(B^4\le w\le B\) satisfies \eqref{eq:shortconditions}, since
+\(\abs H\le T\). Thus \(P\ge w^6/10\) at all these times.
+
+If \(m=B\), let \(t_b\) be the first time \(w=B\) and \(t_a\) the
+last time \(w=B/2\) before \(t_b\). On \([t_a,t_b]\) we have
+\(w\ge B/2>B^4\), and \(t_b-t_a\ge B/2\) since
+\(\abs{\dot w}\le1\). Negative values of \(w^{1000}P\) are possible
+only for \(0<w<B^4\). Hence
+\[
+ \int_0^T w^{1000}P\dd t
+       \ge \frac1{10}(B/2)^{1007}-\frac T4 B^{4024}>0 .
+\]
+Indeed the ratio of the subtracted term to the first one is at most
+\((10/4)2^{1007}B^{3015}<1\). This contradicts
+\eqref{eq:fixedenergy}.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{thm:main}(ii)]
+Fix \(T>0\). Suppose such a map \(\eta\mapsto u_\eta\) exists.
+On this ray the initial \(W,D\) are zero, so
+\[
+ D_\eta(t)=\int_0^t u_\eta(v)\dd v,\qquad
+ W_\eta(t)=\int_0^t(t-v)u_\eta(v)\dd v.
+\]
+Since \(u_0=0\), take \(0<\eta_0\le r\) so that
+\(\norm{u_\eta}_1\le1/\max(1,T)\) for every \(\eta\in[0,\eta_0]\).
+Then \(\abs{D_\eta},\abs{W_\eta}\le1\) throughout the interval.
+Moreover \(m(\eta)=\max_{[0,T]} w_\eta\) satisfies
+\[
+       \abs{m(\eta)-m(\tilde\eta)}
+         \le T\norm{u_\eta-u_{\tilde\eta}}_1 .
+\]
+The maximum is continuous even when the time of its attainment is
+not uniquely determined.
+
+With this \(\eta_0\) fixed, take \(B\) from \lemref{lem:scales}
+small enough that \(T\le B^{-2}\) and \(TB^{1006}/4<\eta_0\).
+Now \(m(0)=0<B<m(\eta_0)\) by \propref{prop:fixed}.
+Continuity forces \(m(\eta)=B\) somewhere on the segment,
+contradicting the same proposition. This argument uses no bound on
+\(\ell\) and no assumption on feedback.
+\end{proof}
+
+\section{An estimate uniform in the terminal time}\label{sec:long}
+
+The preceding argument settles the selection question. We now allow
+an arbitrarily long time to reach a small neighborhood of zero.
+The scale \(B\) will be fixed \emph{before} the terminal time is
+chosen. In particular, the bound on \(T\) in \propref{prop:fixed}
+is no longer available.
+
+\begin{lemma}\label{lem:longsign}
+Assume \eqref{eq:horizontal} and let \(B^4\le w(t_1)\le B\).
+If the associated interval \eqref{eq:H} satisfies
+\begin{equation}\label{eq:longconditions}
+      \abs H\le2B^{-40},\qquad \int_H\abs E\dd t\le3B^{231},
+\end{equation}
+then \(P(t_1)\ge w(t_1)^6/10\).
+\end{lemma}
+\begin{proof}
+Assume the contrary and apply \lemref{lem:last}.
+Now \eqref{eq:variation} gives only
+\[
+ \int_H\frac{\abs{\dot s}}{1+s}\dd t
+    \le20B^{-52}+60B^{179}\le80B^{-52}.
+\]
+Using the estimate of \(\sup_H\abs I\) from the short interval
+argument with this bound would give a term of order \(B^{16-52}\)
+in \eqref{eq:track}. We must separate the entrance value of \(I\)
+from its subsequent variation.
+
+Choose the constant \(b=I(t_*)\) in \eqref{eq:Zb}. From
+\eqref{eq:entry}--\eqref{eq:residual},
+\[
+ \abs b\le120B^{16},\qquad
+ \sup_H\abs{I-b}\le\int_H\abs{\dot I}\dd t\le5000B^{167}.
+\]
+The solution \(Z_b(s)\) takes the same value whenever the trajectory
+returns to the same \(s\). Formula \eqref{eq:track} measures the
+error along the actual path, including all its reversals. It gives
+\begin{align*}
+ \abs{Z(t_1)-Z_b(s_1)}
+ &\le110B^{16}+400000B^{167}
+        +\tfrac1{100}\cdot5000B^{167}\cdot80B^{-52}\\
+ &\le111B^{16},
+\end{align*}
+since \(400000B^{151}+4000B^{99}\le1\). We now compare the two
+reference curves at the single endpoint. By \eqref{eq:refbounds}
+and \(s_1\le10B^{-12}\),
+\[
+ \abs{Z_b(s_1)-Z_0(s_1)}
+       \le1.2B^{16}\log(1+s_1)\le12B^4 .
+\]
+This term does not multiply the total variation of \(\log(1+s)\).
+As \(a(s_1)\ge1/2\),
+\[
+ \abs{r(t_1)-r_0(s_1)}\le2(111B^{16}+12B^4)<0.1 .
+\]
+Equations \eqref{eq:B} and \eqref{eq:badpoint} again give incompatible
+signs for \(R(t_1)\cdot e\).
+\end{proof}
+
+\begin{proposition}\label{prop:long}
+For every \(B\) from \lemref{lem:scales} and every finite \(S>0\),
+consider any trajectory on \([0,S]\) with
+\begin{equation}\label{eq:longdata}
+ w(0)=0,\quad y(0)=\eta\ge0,\quad
+ \abs W,\abs D,\abs\ell\le1\ \text{on }[0,S],\quad
+ \abs{y(S)}\le B^{2012}.
+\end{equation}
+Then \(m=\max_{[0,S]}w\) satisfies
+\begin{equation}\label{eq:long}
+        m\ne B,\qquad \eta>B^{2012}\quad\Longrightarrow\quad m>B .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We use a scalar comparison twice. Suppose \(d>0\),
+\(\dot y\ge y^2-d^2\) almost everywhere, \(y(0)\ge0\), and
+\(y(S)\le d\). The functions
+\[
+ (y(t)+d)\exp\left(-\int_0^t(y(v)-d)\dd v\right),\qquad
+ (y(t)-d)\exp\left(-\int_0^t(y(v)+d)\dd v\right)
+\]
+are nondecreasing, since their derivatives are
+\(\dot y-y^2+d^2\) times the respective positive factors.
+The first is nonnegative at zero and the second is nonpositive at
+\(S\). Thus \(-d\le y\le d\) throughout. Only positivity of the
+factors on the given finite interval is needed.
+
+\paragraph{First comparison.}
+Assume \(m\le B\). By \eqref{eq:sign},
+\(\dot y\ge y^2-B^{1006}\). Since \(y(S)\le B^{2012}\le B^{503}\),
+the comparison with \(d=B^{503}\) gives \(\abs y\le B^{503}\).
+For each \(t_1\) with \(B^4\le w(t_1)\le B\), take its own last
+crossing interval \(H\) from \eqref{eq:H}. On that interval,
+\[
+       B^{40}\abs H\le\int_H w\dd t=\ell(t_1)-\ell(t_*)\le2 .
+\]
+No excursion before \(t_*\) enters this estimate.
+Integrating the scalar equation just on \(H\) yields
+\begin{align*}
+ \int_H\abs E^2\dd t
+ &\le y(t_1)-y(t_*)+\tfrac14 B^{1006}\abs H\\
+ &\le2B^{503}+\tfrac12 B^{966}\le3B^{503},\\
+ \int_H\abs E\dd t
+ &\le\sqrt6\,B^{(503-40)/2}\le3B^{231}.
+\end{align*}
+Both hypotheses in \eqref{eq:longconditions} are verified.
+By \lemref{lem:longsign}, \(P\ge w^6/10\) whenever \(B^4\le w\le B\).
+
+\paragraph{Second comparison.}
+A negative contribution from \(w^{1000}P\) can now only occur for
+\(0<w<B^4\). Thus \(\dot y\ge y^2-B^{4024}\) on the full interval.
+Use the same initial and terminal data with \(d=B^{2012}\) to get
+\(\abs y\le B^{2012}\) everywhere. In particular \(\eta\le B^{2012}\),
+which proves the implication in \eqref{eq:long}.
+
+If \(m=B\), again take the first time \(t_b\) at which \(w=B\)
+and the last time \(t_a\) before it with \(w=B/2\). The speed bound
+gives \(t_b-t_a\ge B/2\). Integrating only between these times gives
+\[
+ 2B^{2012}\ge y(t_b)-y(t_a)\ge\frac1{10}(B/2)^{1007}>2B^{2012}.
+\]
+The strict inequality follows from \(20\cdot2^{1007}B^{1005}<1\)
+for \(B\le2^{-16}\). This contradiction proves the proposition.
+In particular, none of the thresholds in \eqref{eq:long} depends
+on \(S\).
+\end{proof}
+
+\section{Continuous periodic state feedback}\label{sec:feedback}
+
+Fix \(p>0\). Let \(k\colon\R\times\mathcal O\to\R^5\) be jointly
+continuous on time and an open neighborhood \(\mathcal O\) of the
+origin in \(\R^{12}\), with \(k(t+p,X)=k(t,X)\) and \(k(t,0)=0\).
+The control is \(u(t)=k(t,X(t))\). We impose local asymptotic
+stability only for initial time zero, with the following two
+requirements.
+\begin{enumerate}
+\item[(a)] For some \(r_0>0\), every maximal forward classical
+solution starting at time zero in \(\Ball_{r_0}\) is defined for
+all \(t\ge0\) and tends to zero.
+\item[(b)] For every \(\epsilon>0\) there exists
+\(0<\delta\le r_0\) such that every solution with
+\(\abs{X(0)}<\delta\) satisfies \(\abs{X(t)}<\epsilon\) for all
+\(t\ge0\) on its maximal forward extension.
+\end{enumerate}
+These conditions allow nonuniqueness. In particular, one may not
+assume a continuous map from initial states to closed-loop solutions.
+
+\begin{theorem}\label{thm:periodic}
+For the system \eqref{eq:system}--\eqref{eq:E} and every \(p>0\),
+no feedback \(k\) as above satisfies {\rm(a)} and {\rm(b)}.
+\end{theorem}
+\begin{proof}
+Suppose such a feedback exists and write \(f_k(t,X)\) for the
+closed-loop vector field.
+
+\paragraph{Localization and continuation.}
+Choose \(0<r<r_1<r_2<1\) with
+\(\overline{\Ball}_{r_2}\subset\mathcal O\). By (a) and (b) take
+\(\eta_0>0\) so small that all solutions starting at time zero in
+\[
+                 K=\{\eta\et:0\le\eta\le\eta_0\}
+\]
+stay in \(\Ball_r\) and tend to zero. Multiply \(f_k\) by a smooth
+function of the state that equals one on a neighborhood of
+\(\overline{\Ball}_{r_1}\) and has compact support in \(\Ball_{r_2}\).
+Extend the product by zero to obtain a continuous bounded periodic
+field \(f_c\) on all of \(\R\times\R^{12}\). It is uniformly continuous
+by periodicity and compact state support. Write \(M_c=\sup\abs{f_c}\).
+
+Every finite solution segment of the cut-off equation extends
+forward for all time. Indeed, local existence holds by continuity,
+and the speed bound \(M_c\) gives a finite limit at any finite
+right endpoint, from which a continuation exists. If a solution
+from \(K\) first reached \(\partial\Ball_{r_1}\), its restriction through
+that time would solve the original equation. Extending that segment
+to a maximal forward solution of the original equation would violate
+the bound \(r\). Hence the cut-off and original equations have the
+same forward solutions from \(K\). This argument also applies to
+finite segments obtained as limits below.
+
+\paragraph{Uniform attraction on the segment.}
+Suppose attraction were not uniform over initial states in \(K\)
+and over all their solutions. Then some \(\epsilon>0\), times
+\(t_j\to\infty\), and such solutions \(X_j\) would satisfy
+\(\abs{X_j(t_j)}\ge\epsilon\). The common speed bound and compactness
+of \(K\) give a subsequence converging uniformly on each compact
+time interval, by Arzel\`a--Ascoli and a diagonal extraction.
+Passing to the limit in the integral equation for \(f_c\) gives a
+global solution \(X\) starting in \(K\). It solves the original
+equation and tends to zero.
+
+Let \(\delta\) be given by (b) for this \(\epsilon\). Choose a
+fixed integer \(n\ge0\) with \(\abs{X(np)}<\delta/2\). Eventually
+\(\abs{X_j(np)}<\delta\) and \(t_j>np\). By periodicity,
+\(t\mapsto X_j(np+t)\) is itself a solution of the original
+equation starting at time zero. Condition (b) therefore applies to
+this very continuation, giving \(\abs{X_j(t_j)}<\epsilon\), a
+contradiction. No choice of a new branch of solutions is involved.
+
+\paragraph{A common terminal time.}
+Choose \(B\) from \lemref{lem:scales} such that
+\(B^{2012}<\eta_0\). Only after fixing \(B\), use uniform attraction
+to take one finite \(S>0\) for which all solutions from \(K\) have
+\(\abs{y(S)}<B^{2012}\). These solutions satisfy
+\eqref{eq:longdata}. There is no bound here of the form
+\(S\le B^{-2}\).
+
+\paragraph{Intermediate values of the maximum.}
+Approximate \(f_c\) uniformly by convolution in time and state with
+nonnegative smooth compactly supported kernels of integral one
+whose supports shrink to zero. Use the periodic extension in time.
+The resulting \(f_j\) are smooth, uniformly bounded by \(M_c\),
+and each is globally Lipschitz in the state since its state derivatives
+are bounded by the corresponding kernel derivative norms times \(M_c\).
+For each \(j\) the solution \(X_{j,\eta}\) of this approximating
+equation from \(\eta\et\) is unique and depends continuously on
+\(\eta\) in the uniform norm on \([0,S]\). In particular
+\[
+              m_j(\eta)=\max_{0\le t\le S} w_{j,\eta}(t)
+\]
+is continuous, where \(w_{j,\eta}\) is its first coordinate.
+
+If \(\eta_j\to\eta\) in \([0,\eta_0]\), the uniform speed bound gives
+a uniformly convergent subsequence of \(X_{j,\eta_j}\) on \([0,S]\).
+For any such limit \(Z\) the integral equations pass to the limit,
+because
+\[
+ \sup_{0\le t\le S}
+  \abs{f_j(t,X_{j,\eta_j}(t))-f_c(t,Z(t))}
+ \le\norm{f_j-f_c}_\infty+
+     \omega_c(\norm{X_{j,\eta_j}-Z}_\infty)\longrightarrow0
+\]
+along the subsequence, with \(\omega_c\) a modulus of uniform
+continuity of \(f_c\). Thus \(Z\) extends to a genuine solution
+from \(\eta\et\) by the localization argument. Its input is the
+continuous function \(t\mapsto k(t,Z(t))\). The maximum of the
+first coordinate passes to the limit since it is 1-Lipschitz in
+the uniform norm. We apply \propref{prop:long} only to genuine
+solutions. Neither preservation of the origin nor the form of
+\eqref{eq:system} is required of the approximating fields.
+
+By (b) every genuine solution starting at zero is identically zero.
+The compactness argument therefore implies \(m_j(0)\to0\). If
+\(m_j(\eta_0)\le B\) for infinitely many \(j\), passage to a
+subsequence would give a genuine solution with maximum at most
+\(B\) and initial \(y=\eta_0>B^{2012}\), contrary to
+\eqref{eq:long}. For all large \(j\), we thus have
+\(m_j(0)<B<m_j(\eta_0)\). Choose \(\eta_j\in[0,\eta_0]\) with
+\(m_j(\eta_j)=B\). Extract a convergent subsequence of the initial
+parameters and then a uniformly convergent subsequence of the
+solutions. Its genuine limit has maximum exactly \(B\), again
+contradicting \eqref{eq:long}.
+\end{proof}
+
+\subsection{Scope of the feedback conclusion}
+Zuyev's question in the \emph{Lviv Scottish Book} \cite{zuyev}
+asks for finite Fourier feedback making the equilibrium asymptotically
+stable for all sufficiently small periods. For the interpretation
+with continuous coefficients of the current state, write the
+real-valued feedback as
+\[
+ k_j(t,X)=\sum_{q=-N}^{N} a_{jq}(X)\exp(2\pi\mathrm i qt/p),
+ \qquad a_{j,-q}=\overline{a_{jq}},\quad a_{jq}(0)=0 .
+\]
+In this interpretation a single \(N\) and one family of coefficients must work
+for all sufficiently small \(p>0\), while the attracting neighborhood
+may depend on \(p\). For each fixed \(p\) this would give a jointly
+continuous periodic feedback. \thmref{thm:periodic} rules it out
+under (a) and (b), even if the coefficients and the degree could
+be chosen separately for each period.
+
+The handwritten question specifies vanishing of the coefficients
+at the origin and leaves their regularity and the treatment of
+nonunique solutions unspecified. Our conclusion concerns continuous
+coefficients and all classical solutions. This argument does not cover arbitrary discontinuous coefficients,
+sampled measurements, or stability only along a selected family of
+solutions.
+
+\begin{thebibliography}{9}
+
+\bibitem{coron95}
+J.-M. Coron,
+On the stabilization in finite time of locally controllable systems by means
+of continuous time-varying feedback law,
+\emph{SIAM J. Control Optim.} \textbf{33} (1995), no.~3, 804--833.
+\href{https://doi.org/10.1137/S0363012992240497}{doi:10.1137/S0363012992240497}.
+See \href{https://www.ljll.fr/~coron/Documents/1995siamarticle.pdf\#page=2}{p.~805,
+Definition 1.1 and the following conjecture}.
+
+\bibitem{book}
+J.-M. Coron,
+\emph{Control and Nonlinearity},
+Mathematical Surveys and Monographs, vol.~136,
+American Mathematical Society, Providence, RI, 2007, ISBN 978-0-8218-3668-2.
+Softcover edition, 2009,
+\href{https://doi.org/10.1090/surv/136}{doi:10.1090/surv/136}.
+See \href{https://www.ljll.fr/~coron/Documents/Coron-book.pdf\#page=140}{p.~125}
+and \href{https://www.ljll.fr/~coron/Documents/Coron-book.pdf\#page=314}{pp.~299--303}.
+
+\bibitem{zuyev}
+A. Zuyev,
+Problem statement, 13 August 2017,
+\emph{Lviv Scottish Book},
+\href{https://www.math.lviv.ua/szkocka/viewpage.php?page=57}{p.~57}
+and \href{https://www.math.lviv.ua/szkocka/viewpage.php?page=58}{p.~58}.
+See also the transcription,
+\href{https://mathoverflow.net/questions/302926/the-asymptotic-stability-of-a-control-system}
+{\emph{The asymptotic stability of a control system}, MathOverflow,
+question 302926} (2018).
+
+\end{thebibliography}
+
+\clearpage
+\section*{Research record}
+\noindent\textbf{MathDiscovery 001} \quad Research manuscript, version 1
+
+\paragraph{Origin and responsibilities.}
+The project was initiated and directed by
+\href{https://github.com/spikeyang1030-maker}{spikeyang1030-maker},
+who selected the problem, set the direction of inquiry and requested
+a general analysis of the obstruction to continuous control selection.
+This credit records project direction. The initiator has not independently
+verified the proof.
+
+\paragraph{Use of AI.}
+OpenAI tools including ChatGPT and Codex carried out the principal
+mathematical work, including the search for a counterexample, the
+construction and estimates, successive checks of the reasoning, and
+the preparation of the text and source files. The first-person plural
+in the exposition is a writing convention. This report is shared for
+examination. Independent human mathematical review and a comprehensive
+priority check remain pending.
+
+\paragraph{How to audit the argument.}
+For the controllability assertion, check the endpoint map at a fixed
+nonzero return before shrinking the neighborhoods of the endpoints.
+For the obstruction at fixed time, compare the original system in
+Section~2 with the identities and the conditional estimates in
+Section~5, then check how Section~6 verifies their hypotheses.
+The estimates uniform in time in Section~7 and the argument for all
+classical solutions in Section~8 belong to the separate feedback result.
+
+\paragraph{Scope of verification.}
+There is no Lean check of this manuscript's polynomial system,
+estimates or feedback argument. The separate Lean project on loop
+connectivity concerns a general equivalence theorem. It does not
+certify any of the three claims just discussed.
+
+\paragraph{Source and revisions.}
+\href{https://github.com/spikeyang1030-maker/Coron-Conjecture}{github.com/spikeyang1030-maker/Coron-Conjecture}
+
+\end{document}
