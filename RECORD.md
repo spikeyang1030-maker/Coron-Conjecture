@@ -21,10 +21,10 @@ The obstruction is a sequence of positive levels tending to zero that the maximu
 
 [spikeyang1030-maker](https://github.com/spikeyang1030-maker) initiated and directed this project. ChatGPT and Codex generated the main construction, arguments, checks and exposition. Independent human mathematical review is pending. No Lean verification is claimed for this manuscript.
 
-The SHA-256 digest of the v1 checksum manifest (`SHA256SUMS.txt`) for the PDF, TeX source and repository README is
+The SHA-256 digest of the [original v1 checksum manifest](https://github.com/spikeyang1030-maker/Coron-Conjecture/blob/fec531cce8101a7d0828330db07d4843504f8841/SHA256SUMS.txt) for the PDF, TeX source and repository README is
 
     bc0892cdcecc7d4d24a3be052b94ea9ac15f0bf1619d83596756f87f5bc5270a
 
-This digest identifies the prepared files. The public history of each file records when it was made available.
+The digest above identifies the first release. The [current manifest](SHA256SUMS.txt) follows the new layout in [paper/](paper/). The PDF and TeX source are byte-identical to v1.
 
 [Return to MathDiscovery](https://github.com/spikeyang1030-maker/MathDiscovery)
